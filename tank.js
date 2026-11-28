@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { toRadians } = require("./geometry");
+const { toRadians, detectCollision } = require("./geometry");
 
 const drawBody = function (rect, color, angle, origin) {
     const { x, y } = rect.coordinates;
@@ -68,6 +68,15 @@ const updateTank2 = function (tank) {
 const updateTanks = function ({ tank1, tank2 }) {
     updateTank1(tank1);
     updateTank2(tank2);
+
+    tank2.hasDamaged = hasCollision(tank1.bullets, tank2.outerRect);
+    tank1.hasDamaged = hasCollision(tank2.bullets, tank1.outerRect);
+
+    console.log(tank1, tank2);
+};
+
+const hasCollision = function (bullets, rect) {
+    return detectCollision(bullets, rect);
 };
 
 module.exports = { drawTank, updateTanks };
