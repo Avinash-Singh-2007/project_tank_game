@@ -7,12 +7,13 @@ const findDistance = function ({ x: x1, y: y1 }, { x: x2, y: y2 }) {
 };
 
 const detectCollision = function (circles, rect) {
-    for (const circle of circles) {
-        const distance = findDistance(circle, rect.coordinates);
+    for (const index in circles) {
+        const distance = findDistance(circles[index], rect.coordinates);
 
-        if (distance < rect.width) return true;
+        if (distance < rect.width) return { index, status: true };
     }
-    return false;
+
+    return { index: -1, status: false };
 };
 
 module.exports = { toRadians, detectCollision };
