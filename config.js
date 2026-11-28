@@ -14,10 +14,6 @@ const PALETTE = {
     },
 };
 
-const gameState = {
-    isGameOver: false,
-};
-
 const tank1 = {
     angle: 0,
     c: { x: 200, y: 100 },
@@ -44,4 +40,20 @@ tank2.riffle = { coordinates: tank2.c, width: 70, height: 2 };
 tank2.barrel = { coordinates: tank2.c, width: 20, height: 10 };
 tank2.bullets = [];
 
-module.exports = { PALETTE, SCREEN, tanks: { tank1, tank2 }, gameState };
+const players = {
+    player1: {
+        character: "🥷🏼",
+        isWinner: false,
+    },
+    player2: {
+        character: "💂🏻",
+        isWinner: false,
+    },
+};
+
+const game = {
+    isGameOver: false,
+    players,
+};
+
+module.exports = { PALETTE, SCREEN, tanks: { tank1, tank2 }, game };

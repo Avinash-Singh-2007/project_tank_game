@@ -8,20 +8,32 @@ const running = function () {
 
 const setup = function () {
     const config = require("./config");
-    const { SCREEN, PALETTE, tanks } = config;
+    const { SCREEN, PALETTE, tanks, game } = config;
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, SCREEN.TITLE);
     r.SetTargetFPS(SCREEN.FPS);
 
-    return { SCREEN, PALETTE, tanks };
+    return { SCREEN, PALETTE, tanks, game };
+};
+
+const updateGameState = function (game, player) {
+    game.isGameOver = true;
+    player.isWinner = true;
 };
 
 const update = function (world) {
-    const { tanks, SCREEN } = world;
+    const { tanks, SCREEN, game } = world;
+    const { tank1, tank2 } = tanks;
+    const { player1, player2 } = game.players;
+
+    if (game.isGameOver) return;
 
     updateTanks(tanks);
     updateBullets(tanks, SCREEN);
+
+    if (!tank1.lives) updateGameState(game, player2);
+    if (!tank2.lives) updateGameState(game, player1);
 };
 
 const draw = function (world) {
