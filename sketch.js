@@ -9,10 +9,8 @@ const running = function () {
 };
 
 const setup = function () {
-    const particles = [];
-
     const config = require("./config");
-    const { SCREEN, PALETTE, tanks, game } = config;
+    const { SCREEN, PALETTE, tanks, game, particles } = config;
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, SCREEN.TITLE);
@@ -55,7 +53,7 @@ const draw = function (world) {
     drawTank(tank2, PALETTE.tank2);
 
     drawBullets(tank1.bullets, PALETTE.tank1.bullets);
-    drawBullets(tank2.bullets, PALETTE.tank1.bullets);
+    drawBullets(tank2.bullets, PALETTE.tank2.bullets);
     drawParticles(world.particles);
 
     drawGameOver(game.isGameOver);
