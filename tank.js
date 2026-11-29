@@ -75,13 +75,12 @@ const removeBullet = function (bullets, index) {
 };
 
 function checkDamage(bullets, tank, particles) {
-    const { index, status } = hasCollision(bullets, tank.outerRect);
+    const { index, status } = hasCollision(bullets, tank.outerRect, tank.angle);
+    if (!status) return;
 
-    if (status) {
-        createRandomParticles(bullets[index], particles, 100);
-        reduceLive(tank);
-        removeBullet(bullets, index);
-    }
+    createRandomParticles(bullets[index], particles, 100);
+    reduceLive(tank);
+    removeBullet(bullets, index);
 }
 
 const updateTanks = function ({ tank1, tank2 }, particles) {
@@ -92,8 +91,8 @@ const updateTanks = function ({ tank1, tank2 }, particles) {
     checkDamage(tank1.bullets, tank2, particles);
 };
 
-const hasCollision = function (bullets, rect) {
-    return detectCollision(bullets, rect);
+const hasCollision = function (bullets, rect, angle) {
+    return detectCollision(bullets, rect, angle);
 };
 
 module.exports = { drawTank, updateTanks };

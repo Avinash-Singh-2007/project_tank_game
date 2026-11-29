@@ -46,11 +46,10 @@ const update = function (world) {
 const draw = function (world) {
     const { PALETTE, tanks, game } = world;
     const { tank1, tank2 } = tanks;
+    const { players } = game;
 
     r.BeginDrawing();
     r.ClearBackground(PALETTE.bg);
-
-    drawGameStatusBar(tank1.lives, tank2.lives);
 
     drawTank(tank1, PALETTE.tank1);
     drawTank(tank2, PALETTE.tank2);
@@ -60,6 +59,7 @@ const draw = function (world) {
     drawParticles(world.particles);
 
     drawGameOver(game.isGameOver);
+    drawGameStatusBar(tank1.lives, tank2.lives, players);
 
     r.EndDrawing();
 };

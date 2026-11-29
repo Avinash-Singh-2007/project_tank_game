@@ -20,8 +20,9 @@ const displayScore = function (lives, liveImg, liveWC, x, Offset) {
     }
 };
 
-const drawGameStatusBar = function (player1Live, player2Live) {
+const drawGameStatusBar = function (player1Live, player2Live, players) {
     const { player1Img, player2Img, live, liveWithoutColor } = initializeImg();
+    const { player1, player2 } = players;
 
     r.DrawRectangle(0, 0, 1400, 50, r.LIGHTGRAY);
     r.DrawTextureEx(player1Img, { x: 20, y: -5 }, 0, 0.15, r.WHITE);
@@ -29,12 +30,21 @@ const drawGameStatusBar = function (player1Live, player2Live) {
 
     displayScore(player1Live, live, liveWithoutColor, 90, 40);
     displayScore(player2Live, live, liveWithoutColor, 1250, -40);
+
+    if (player1.isWinner) {
+        r.DrawTextureEx(player1Img, { x: 600, y: 520 }, 0, 0.2, r.WHITE);
+        r.DrawText("is Winner", 690, 560, 35, r.BLACK);
+    }
+    if (player2.isWinner) {
+        r.DrawTextureEx(player2Img, { x: 600, y: 520 }, 0, 0.1, r.WHITE);
+        r.DrawText("is Winner", 660, 540, 35, r.RED);
+    }
 };
 
 const drawGameOver = function (isGameOver) {
     if (!isGameOver) return;
-    r.DrawRectangle(0, 50, 1400, 850, { r: 255, g: 255, b: 255, a: 100 });
-    r.DrawText("GAMEOVER", 300, 300, 40, r.DARKGRAY);
+    r.DrawRectangle(0, 50, 1400, 850, { r: 200, g: 200, b: 200, a: 130 });
+    r.DrawText("GAMEOVER", 500, 400, 75, { r: 50, g: 50, b: 50, a: 255 });
 };
 
 module.exports = {
