@@ -5,12 +5,20 @@ const SCREEN = { WIDTH: 1400, HEIGHT: 900, FPS: 60, TITLE: "Tank" };
 const PALETTE = {
     bg: r.RAYWHITE,
     tank1: {
-        outerRect: r.DARKGRAY,
-        innerRect: r.LIGHTGRAY,
-        circle: r.DARKGRAY,
-        riffle: r.BLACK,
-        barrel: r.DARKGRAY,
-        bullets: r.RED,
+        outerRect: { r: 15, g: 16, b: 20, a: 255 },
+        innerRect: { r: 55, g: 58, b: 68, a: 255 },
+        circle: { r: 135, g: 140, b: 153, a: 255 },
+        riffle: { r: 105, g: 112, b: 125, a: 255 },
+        barrel: { r: 35, g: 38, b: 46, a: 255 },
+        bullets: { r: 235, g: 30, b: 50, a: 255 },
+    },
+    tank2: {
+        outerRect: { r: 180, g: 20, b: 30, a: 255 },
+        innerRect: { r: 55, g: 65, b: 85, a: 255 },
+        circle: { r: 255, g: 190, b: 45, a: 255 },
+        riffle: { r: 20, g: 20, b: 20, a: 255 },
+        barrel: { r: 0, g: 0, b: 0, a: 255 },
+        bullets: { r: 0, g: 220, b: 180, a: 255 },
     },
 };
 
@@ -41,14 +49,8 @@ tank2.barrel = { coordinates: tank2.c, width: 20, height: 10 };
 tank2.bullets = [];
 
 const players = {
-    player1: {
-        character: "🥷🏼",
-        isWinner: false,
-    },
-    player2: {
-        character: "💂🏻",
-        isWinner: false,
-    },
+    player1: { isWinner: false },
+    player2: { isWinner: false },
 };
 
 const game = {

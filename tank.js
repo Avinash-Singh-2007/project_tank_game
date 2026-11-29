@@ -1,6 +1,6 @@
 const r = require("raylib");
 const { toRadians, detectCollision } = require("./geometry");
-const { gameState } = require("./config");
+const { createRandomParticles } = require("./particles");
 
 const drawBody = function (rect, color, angle, origin) {
     const { x, y } = rect.coordinates;
@@ -74,21 +74,22 @@ const removeBullet = function (bullets, index) {
     bullets.splice(index, 1);
 };
 
-function checkDamage(bullets, tank) {
+function checkDamage(bullets, tank, particles) {
     const { index, status } = hasCollision(bullets, tank.outerRect);
 
     if (status) {
+        createRandomParticles(bullets[index], particles, 100);
         reduceLive(tank);
         removeBullet(bullets, index);
     }
 }
 
-const updateTanks = function ({ tank1, tank2 }) {
+const updateTanks = function ({ tank1, tank2 }, particles) {
     updateTank1(tank1);
     updateTank2(tank2);
 
-    checkDamage(tank2.bullets, tank1);
-    checkDamage(tank1.bullets, tank2);
+    checkDamage(tank2.bullets, tank1, particles);
+    checkDamage(tank1.bullets, tank2, particles);
 };
 
 const hasCollision = function (bullets, rect) {

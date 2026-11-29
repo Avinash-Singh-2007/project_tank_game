@@ -16,4 +16,21 @@ const detectCollision = function (circles, rect) {
     return { index: -1, status: false };
 };
 
-module.exports = { toRadians, detectCollision };
+const moveParticle = function (origin, destination, speed) {
+    const dx = destination.x - origin.x;
+    const dy = destination.y - origin.y;
+
+    const distance = findDistance(origin, destination);
+
+    const x = dx / distance;
+    const y = dy / distance;
+
+    if (distance <= speed) return true;
+
+    origin.x += x * speed;
+    origin.y += y * speed;
+
+    return false;
+};
+
+module.exports = { toRadians, detectCollision, moveParticle };
